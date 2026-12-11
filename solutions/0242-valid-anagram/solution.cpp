@@ -2,20 +2,17 @@ class Solution {
 public:
     bool isAnagram(string s, string t) {
         
-        if(s.size() != t.size()) return false;
-        unordered_map<char,int>mp;
+        unordered_map<char,int>mp1;
+        unordered_map<char,int>mp2;
 
-        for(char c:s) mp[c]++;
-
-        for(int i:t){
-            if(mp[i] > 0){
-                mp[i]--;
-            }
-            else{
-                return false;
-            }
+        for(char c:s){
+            mp1[c]++;
         }
 
-        return true;
+          for(char c:t){
+            mp2[c]++;
+        }
+
+return mp1 == mp2;
     }
 };
